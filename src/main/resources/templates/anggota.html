@@ -25,11 +25,12 @@
             <p class="subtitle">Anggota perpustakaan beserta batas pinjamannya.</p>
         </div>
         <div class="actions">
+            <a class="btn" th:href="@{/anggota/tambah}">Tambah anggota</a>
             <a class="btn btn-ghost" th:href="@{/buku}">Ke daftar buku</a>
         </div>
     </div>
 
-    <p class="empty" th:if="${#lists.isEmpty(daftarAnggota)}">Belum ada anggota.</p>
+    <p class="empty" th:if="${#lists.isEmpty(daftarAnggota)}">Belum ada anggota. Klik "Tambah anggota" untuk mulai.</p>
 
     <div class="list" th:unless="${#lists.isEmpty(daftarAnggota)}">
         <div class="book" th:each="a : ${daftarAnggota}">

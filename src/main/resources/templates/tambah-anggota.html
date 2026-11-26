@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tambah Anggota</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <span class="brand">Perpustakaan FILKOM</span>
+        <nav class="nav">
+            <a th:href="@{/buku}">Buku</a>
+            <a th:href="@{/pinjam}">Pinjam</a>
+            <a th:href="@{/anggota}" class="active">Anggota</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Tambah anggota</h1>
+    <p class="subtitle">Isi data anggota baru, lalu simpan.</p>
+
+    <div class="alert" th:if="${pesan}" role="alert" th:text="${pesan}">Pesan error</div>
+
+    <form class="form-card" th:action="@{/anggota}" method="post">
+        <div class="field">
+            <label for="idAnggota">ID anggota</label>
+            <input id="idAnggota" name="idAnggota" placeholder="Contoh: A003" maxlength="10" required>
+        </div>
+        <div class="field">
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" placeholder="Nama lengkap" maxlength="100" required>
+        </div>
+        <div class="field">
+            <label for="batasPinjam">Batas pinjam</label>
+            <input id="batasPinjam" name="batasPinjam" type="number" min="1" value="2" required>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-ghost" th:href="@{/anggota}">Batal</a>
+            <button type="submit" class="btn">Simpan</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
